@@ -1,0 +1,50 @@
+{
+  "model_name": "Random Forest",
+  "best_params": {
+    "model__n_estimators": 400,
+    "model__min_samples_leaf": 2,
+    "model__max_depth": 14,
+    "model__class_weight": "balanced"
+  },
+  "optimal_threshold": 0.26,
+  "cv_roc_auc": 0.9531,
+  "test_metrics_default_threshold": {
+    "roc_auc": 0.9705,
+    "pr_auc": 0.9701,
+    "accuracy": 0.9256,
+    "precision_dropout": 0.8938,
+    "recall_dropout": 0.919,
+    "f1_dropout": 0.9062,
+    "f2_dropout": 0.9139
+  },
+  "test_metrics_optimal_threshold": {
+    "roc_auc": 0.9705,
+    "pr_auc": 0.9701,
+    "accuracy": 0.8691,
+    "precision_dropout": 0.7662,
+    "recall_dropout": 0.9577,
+    "f1_dropout": 0.8513,
+    "f2_dropout": 0.9121
+  },
+  "n_total": 4424,
+  "n_train": 2904,
+  "n_test": 726,
+  "n_enrolled_scored": 794,
+  "enrolled_risk_counts": {
+    "Tinggi": 339,
+    "Sedang": 252,
+    "Rendah": 203
+  },
+  "raw_input_features_count": 20,
+  "engineered_features_count": 8,
+  "total_model_features_count": 28,
+  "uses_hidden_defaults": false,
+  "graduate_benchmark": {
+    "approval_rate_1st_sem": 0.9032234547836121,
+    "approval_rate_2nd_sem": 0.9004242953408422,
+    "grade_1st_sem": 12.643654533680994,
+    "grade_2nd_sem": 12.69727584021306,
+    "approved_1st_sem": 6.232231779085559,
+    "approved_2nd_sem": 6.177003168854686
+  }
+}
