@@ -188,7 +188,36 @@ st.markdown(
 
 @st.cache_resource
 def load_model_bundle():
-    model = joblib.load(MODEL_PATH)
+    try:
+        model = joblib.load(MODEL_PATH)
+    except Exception:
+        # Fallback 
+        from sklearn.compose import ColumnTransformer
+        from sklearn.ensemble import RandomForestClassifier
+        from sklearn.model_selection import train_test_split
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+        df = pd.read_csv(BASE_DIR / "data" / "students_dashboard_ready.csv")
+        df = df[df["Status"].isin(["Dropout", "Graduate"])].copy()
+        X = df[MODEL_FEATURES].copy()
+        y = (df["Status"] == "Dropout").astype(int).copy()
+        X_train, _, y_train, _ = train_test_split(
+            X, y, test_size=0.20, random_state=42, stratify=y
+        )
+        pre = ColumnTransformer([
+            ("num", StandardScaler(), NUMERIC_FEATURES),
+            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL_FEATURES),
+        ], remainder="drop")
+        model = Pipeline([
+            ("preprocess", pre),
+            ("model", RandomForestClassifier(
+                n_estimators=400, max_depth=14, min_samples_leaf=2,
+                class_weight="balanced", random_state=42, n_jobs=-1
+            )),
+        ])
+        model.fit(X_train, y_train)
+
     with open(METADATA_PATH, "r", encoding="utf-8") as f:
         metadata = json.load(f)
     fi_df = pd.read_csv(FI_PATH) if FI_PATH.exists() else pd.DataFrame()
