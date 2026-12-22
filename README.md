@@ -12,6 +12,16 @@ Jaya Jaya Institut saat ini menghadapi tiga permasalahan bisnis utama yang mende
 2. **Ketidakefektifan Deteksi Dini & Alokasi Intervensi Mahasiswa:** Pihak kampus belum memiliki pemetaan yang terukur mengenai faktor akademik, finansial, dan demografis yang paling kuat memicu _dropout_. Akibatnya, intervensi konseling maupun bantuan biaya sering kali terlambat dilakukan — baru terjadi setelah mahasiswa tidak aktif atau memutuskan keluar — sehingga biaya dan waktu pembinaan menjadi tidak tepat sasaran.
 3. **Ketiadaan Sistem Pemantauan & Prediksi Risiko bagi Mahasiswa Aktif (`Enrolled`):** Saat ini terdapat **794 mahasiswa aktif (`Enrolled`)** yang belum memiliki skor risiko _dropout_ objektif. Tanpa _business dashboard_ dan sistem prediksi dini yang terintegrasi dengan data akademik-keuangan riil, manajemen dan dosen wali tidak dapat menentukan siapa yang harus diprioritaskan untuk menerima bimbingan intensif sebelum terlambat.
 
+### Cakupan Proyek
+
+1. Memahami data 4.424 mahasiswa dan memeriksa kualitasnya.
+2. Menganalisis faktor akademik, finansial, dan demografis yang berkaitan dengan _dropout_.
+3. Menyiapkan data dan fitur turunan.
+4. Membandingkan 4 algoritma klasifikasi, melakukan _tuning_, dan mengevaluasi model.
+5. Menghitung skor risiko mahasiswa `Enrolled`.
+6. Membuat _business dashboard_ di Looker Studio.
+7. Membuat prototipe Streamlit dan men-_deploy_-nya ke Streamlit Community Cloud.
+
 ### Persiapan
 
 **Sumber data:**
@@ -82,7 +92,7 @@ Hasil skoring pada **794 mahasiswa aktif (`Enrolled`)**:
    - **Finansial sebagai pemicu kritis:** Mahasiswa dengan **SPP menunggak** mengalami _dropout_ **94,0%** (457/486) dibanding **30,7%** pada SPP lancar, dan mahasiswa dengan **hutang/tunggakan (`Debtor`)** mengalami _dropout_ **75,5%** (312/413). Sebaliknya, **penerima beasiswa** hanya mengalami _dropout_ **13,8%** (134/969) dibanding **48,4%** non-beasiswa — membuktikan bahwa jaring pengaman finansial sangat efektif mencegah putus studi.
    - **Batas kritis performa akademik semester 1 & 2:** Mahasiswa yang hanya lulus **≤ 3 MK pada semester 1** berakhir _dropout_ **88,3%** (914/1.035), sedangkan yang lulus **≥ 5 MK** mencapai tingkat kelulusan **84,9%**. Di semester 2, **≤ 3 MK lulus** berujung _dropout_ **90,3%** (1.056/1.170) dan **rasio kelulusan < 60%** berujung _dropout_ **90,7%**, sedangkan **≥ 5 MK lulus** menghasilkan kelulusan **88,5%**. Selain itu, **nilai rata-rata semester 1 < 11,0** (skala 0–20) memiliki tingkat _dropout_ **83,0%**.
    - **Kombinasi paling rentan:** Mahasiswa dengan **SPP menunggak sekaligus MK lulus semester 1 ≤ 3** mengalami tingkat _dropout_ ekstrem sebesar **99,1%** (318 dari 321 mahasiswa). Hal ini terjadi karena mahasiswa yang mengalami tekanan biaya cenderung kesulitan fokus mengikuti perkuliahan dan evaluasi, sehingga penurunan akademik mempercepat keputusan berhenti kuliah.
-3. **Kesesuaian Model Produksi & Nilai Operasional:** Model **Random Forest** yang dilatih ulang hanya menggunakan **20 fitur input riil + 8 fitur turunan otomatis (0 nilai _default_ tersembunyi)** justru meningkat kinerjanya menjadi **Accuracy 92,56%**, **Precision 89,38%**, **F1 90,62%** (pada threshold default 0.50), serta **Recall 95,77%** (pada threshold optimal F2 = 0.26) dengan **ROC-AUC 0.9705**. Artinya, penghapusan fitur yang tidak tersedia di form tidak menurunkan kualitas prediksi, sekaligus memastikan setiap skor risiko benar-benar mencerminkan kondisi unik tiap mahasiswa.
+3. **Kemampuan Model:** Model **Random Forest** dengan 20 fitur input dan 8 fitur turunan mencapai **ROC-AUC 0,9705** pada data uji. Pada threshold 0,50, **accuracy 92,56%** dan **F1 90,62%**. Pada threshold 0,26, **recall 95,77%** dengan **precision 76,62%**, sehingga lebih banyak mahasiswa berisiko terjaring untuk pendampingan.
 
 ### Rekomendasi Action Items (Berbasis Data & Prioritas Dampak)
 
